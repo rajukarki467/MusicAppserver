@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException
 import uuid ,bcrypt
 from pydantic_shemas.user_creare import UserCreate
 from pydantic_shemas.user_login import UserLogin
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session,joinedload
 
 import jwt
 
@@ -52,7 +52,9 @@ def login_user(user:UserLogin,db:Session = Depends(get_db)):
 @router.get('/')
 def current_user_data(db:Session=Depends(get_db),
                       user_dict = Depends(auth_middleware)):
-  user = db.query(User).filter(User.id == user_dict['uid']).first()
+  user = db.query(User).filter(User.id == user_dict['uid']).options(
+     joinedload(User.favorites)
+  ).first()
 
   if not user:
      raise HTTPException(404,"User not Found!")

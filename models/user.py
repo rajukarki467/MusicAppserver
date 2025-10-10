@@ -1,6 +1,6 @@
 from models.base import Base
 from sqlalchemy import Column,TEXT, VARCHAR,LargeBinary
-
+from sqlalchemy.orm import relationship
 
 class User(Base):
     __tablename__ = 'users'
@@ -8,3 +8,5 @@ class User(Base):
     name  = Column(VARCHAR(50))
     email= Column(VARCHAR(50))
     password =Column(LargeBinary)
+
+    favorites = relationship('Favorite',back_populates='user')
